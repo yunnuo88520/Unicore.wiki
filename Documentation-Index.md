@@ -23,6 +23,7 @@ Unicore 将需求、架构、契约、Skills 和验收记录一同维护。AI �
 | 系统设置与授权/升级占位 | [设置需求](https://github.com/yunnuo88520/Unicore/blob/main/docs/00-product/feature-settings.md)、[ADR-0010](https://github.com/yunnuo88520/Unicore/blob/main/docs/adr/ADR-0010-settings-edition.md)、[设置验收](https://github.com/yunnuo88520/Unicore/blob/main/docs/04-ai/acceptance-settings.md) |
 | 修改配置、日志和生命周期 | [运行基座](https://github.com/yunnuo88520/Unicore/blob/main/docs/02-standards/runtime.md)、[部署手册](https://github.com/yunnuo88520/Unicore/wiki/Deployment) |
 | 打包、统一版本与部署 | [发版流程](https://github.com/yunnuo88520/Unicore/wiki/Release)、[部署手册](https://github.com/yunnuo88520/Unicore/wiki/Deployment)、[部署验收](https://github.com/yunnuo88520/Unicore/blob/main/docs/04-ai/acceptance-deployment.md) |
+| 依赖安全修复与首次预览 | [安全发版记录](https://github.com/yunnuo88520/Unicore/blob/main/docs/04-ai/acceptance-security-release.md) |
 | 派生应用、业务样板与备份 | [创建与上游合并](https://github.com/yunnuo88520/Unicore/wiki/Create-Project)、[笔记样板](https://github.com/yunnuo88520/Unicore/wiki/Business-Example)、[备份恢复](https://github.com/yunnuo88520/Unicore/wiki/Backup-Restore) |
 | 参与开源与维护 GitHub | [贡献指南](https://github.com/yunnuo88520/Unicore/wiki/Contributing)、[支持](https://github.com/yunnuo88520/Unicore/wiki/Support)、[开源维护](https://github.com/yunnuo88520/Unicore/wiki/GitHub-Maintenance) |
 | 让 AI 实现功能 | [开发工作流](https://github.com/yunnuo88520/Unicore/wiki/AI-Development)、[Skill 导航](https://github.com/yunnuo88520/Unicore/wiki/AI-Context)、[任务模板](https://github.com/yunnuo88520/Unicore/blob/main/docs/04-ai/task-template.md) |

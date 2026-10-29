@@ -7,7 +7,7 @@
 
 一份 Go Core，一套 React UI，连接在线平台、单机 Web、原生桌面与 CLI。Unicore 自带多形态装配、OpenAPI 单一契约、统一设计源、平台身份/设置/文件存储，以及可运行的业务样板和 AI 开发 Skills。
 
-当前为开发预览，采用 MIT。真实授权与 OTA、正式系统签名/公证仍待接入；先阅读 [当前能力与限制](https://github.com/yunnuo88520/Unicore/wiki/Product-Scope) 和 [最新验收](https://github.com/yunnuo88520/Unicore/wiki/Acceptance)。
+当前为开发预览，采用 MIT。已接入签名 OTA 与离线版本日志；授权服务保持占位，正式系统签名/公证仍需维护者凭据；先阅读 [当前能力与限制](https://github.com/yunnuo88520/Unicore/wiki/Product-Scope) 和 [最新验收](https://github.com/yunnuo88520/Unicore/wiki/Acceptance)。
 
 ## 从这里开始
 
@@ -21,8 +21,11 @@
 | 参考完整业务 | [个人笔记样板](https://github.com/yunnuo88520/Unicore/wiki/Business-Example) |
 | Nginx / tar / Docker 部署 | [安装与部署](https://github.com/yunnuo88520/Unicore/wiki/Deployment) |
 | 配置文件与对象存储 | [文件存储](https://github.com/yunnuo88520/Unicore/wiki/File-Storage) |
+| 切换语言与定制本地主题 | [客户端语言与外观](https://github.com/yunnuo88520/Unicore/wiki/Client-Preferences) |
 | 备份数据或恢复实例 | [离线加密备份恢复](https://github.com/yunnuo88520/Unicore/wiki/Backup-Restore) |
 | 构建和发布版本 | [发版流程](https://github.com/yunnuo88520/Unicore/wiki/Release) |
 | 贡献代码或报告问题 | [贡献指南](https://github.com/yunnuo88520/Unicore/wiki/Contributing)、[支持](https://github.com/yunnuo88520/Unicore/wiki/Support)、[安全报告](https://github.com/yunnuo88520/Unicore/wiki/Security) |
 
 Wiki 从仓库 Markdown 生成，源码文档是唯一维护入口。阅读某个旧版本时，切换主仓库对应 tag/commit；Wiki 展示 main 的文档，不代表某个已发布版本。维护方式见 [Wiki 同步](https://github.com/yunnuo88520/Unicore/wiki/Wiki-Maintenance)。
+
+前端开发：[基础封装与双语构建检查](https://github.com/yunnuo88520/Unicore/wiki/Frontend-Foundations)。

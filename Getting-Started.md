@@ -28,17 +28,22 @@ Unicore 是面向 AI 辅助开发的 Go + React 应用框架。共享领域与�
 | `desktop` | Wails v2 原生桌面 | 无安装页、账号或平台管理模块 | 自动初始化本地 SQLite |
 | `cli` | 命令行与脚本集成 | 直接调用共享 Core | 不引入 HTTP、Wails 或数据库 |
 
-平台具备一次性安装、服务端权限、SMTP 六位验证码、OIDC、全局设置、文件元数据与私有签名访问。文件存储默认本地，支持配置 MinIO / S3 / OSS / COS；真实云端验证范围目前为 MinIO。单机与桌面只提供业务和本地外观，品牌在构建时统一配置。
+平台具备一次性安装、服务端权限、SMTP 六位验证码、OIDC、全局设置、文件元数据与私有签名访问。文件存储默认本地，支持配置 MinIO / S3 / OSS / COS；支持管理员统一文件大小/分片策略、暂停与刷新/重启续传；真实云端验证范围目前为 MinIO 和阿里云 OSS（腾讯云因账号权限保留待验证），详见 [存储手册](https://github.com/yunnuo88520/Unicore/wiki/File-Storage)。单机与桌面只提供业务和本地外观，品牌在构建时统一配置。
 
 三个有数据库的形态共享个人笔记业务样板，覆盖领域、Repository、迁移、API/原生桥接、并发控制和弹窗表单；平台另外演示本人 file_id 附件，CLI 保持无数据库。其他基座包括 OpenAPI 单一契约、统一主题/图标/消息、生命周期/健康检查、离线加密备份恢复，以及随仓库分发的 AI 文档和 12 个任务 Skills。
 
 ![平台笔记与附件](https://raw.githubusercontent.com/yunnuo88520/Unicore/main/docs/04-ai/evidence-developer-kit/notes-platform.png)
 
-预览安装包与校验和见 [GitHub Releases](https://github.com/yunnuo88520/Unicore/releases)，也可从源码构建；尚无公开注册表镜像。真实授权/OTA、正式签名/公证仍待接入；能力与验收边界见 [PRD](https://github.com/yunnuo88520/Unicore/wiki/Product-Scope) 和 [最新验收](https://github.com/yunnuo88520/Unicore/wiki/Acceptance)。
+预览安装包与校验和见 [GitHub Releases](https://github.com/yunnuo88520/Unicore/releases)，也可从源码构建；尚无公开注册表镜像。已接入可替换渠道的签名 OTA、离线版本日志及平台签名/公证流程；真实开发者凭据和下一版签名发行仍待配置，授权服务保持占位。详见 [系统更新](https://github.com/yunnuo88520/Unicore/wiki/System-Updates)；能力与验收边界见 [PRD](https://github.com/yunnuo88520/Unicore/wiki/Product-Scope) 和 [最新验收](https://github.com/yunnuo88520/Unicore/wiki/Update-Acceptance)。
+
+
+平台管理端提供可筛选、排序、分页和导出的操作日志，以及独立邮件模板编辑、预览与测试发送；权限、迁移和开发约定见 [管理工具](https://github.com/yunnuo88520/Unicore/wiki/Administrator-Tools)。
+
+图形入口共用中英文切换与本地主题抽屉，可调整配色、圆角、密度和布局，刷新后保留；与服务器全局配置隔离。扩展入口见 [客户端语言与外观](https://github.com/yunnuo88520/Unicore/wiki/Client-Preferences)。
 
 ## 快速开始
 
-开发需要 Go 1.26.10+、Node 22+、pnpm 11.25.0、Git、Make 和 ripgrep（`rg`）。pnpm 版本见 `packageManager`；`make doctor` 检查环境。macOS 可用 `brew install ripgrep`，Ubuntu/Debian 可用 `sudo apt-get install ripgrep`。Windows 建议使用 WSL2 开发 Web/CLI；构建 Windows 原生桌面请在 Windows 上安装 Make、Wails 和 WebView2，详见 [Wails 原生依赖](https://wails.io/docs/gettingstarted/installation)。
+开发需要 Go 1.26.10+、Node 22.22.2+（22 系列为 CI 基线）、pnpm 11.25.0、Git、Make 和 ripgrep（`rg`）。其他 Node 系列的兼容范围见 `package.json` 的 `engines`，pnpm 版本见 `packageManager`；`make doctor` 检查环境。macOS 可用 `brew install ripgrep`，Ubuntu/Debian 可用 `sudo apt-get install ripgrep`。Windows 建议使用 WSL2 开发 Web/CLI；构建 Windows 原生桌面请在 Windows 上安装 Make、Wails 和 WebView2，详见 [Wails 原生依赖](https://wails.io/docs/gettingstarted/installation)。
 
 ```sh
 git clone https://github.com/yunnuo88520/Unicore.git
@@ -105,7 +110,7 @@ make build-ops                   # 独立加密备份/恢复工具
 
 应用版本只维护 [VERSION](https://github.com/yunnuo88520/Unicore/blob/main/VERSION)；`make version NEW_VERSION=x.y.z` 同步投影和 Changelog。tar 输出到 `build/releases/`，带 manifest/checksums；Web 包含运维工具，镜像标签读取相同版本。宝塔/Nginx、Docker/Compose、版本准备和恢复步骤见 [发版手册](https://github.com/yunnuo88520/Unicore/wiki/Release)、[部署手册](https://github.com/yunnuo88520/Unicore/wiki/Deployment) 与 [备份手册](https://github.com/yunnuo88520/Unicore/wiki/Backup-Restore)。
 
-最新基线已通过三数据库测试、页面回归、四种部署场景与三系统原生构建 CI；macOS arm64 有真实窗口交互验证，Windows/Linux 窗口交互仍待实测。结果与未测范围见 [验收报告](https://github.com/yunnuo88520/Unicore/wiki/Acceptance)，实时状态以当前提交的 Actions 为准。
+最新基线已通过三数据库测试、页面回归、四种部署场景与三系统原生构建 CI；macOS arm64 有真实窗口交互验证，Windows/Linux 窗口交互仍待实测。结果与未测范围见 [验收报告](https://github.com/yunnuo88520/Unicore/wiki/Update-Acceptance)，实时状态以当前提交的 Actions 为准。
 
 ## 文档与协作
 
@@ -120,3 +125,5 @@ make build-ops                   # 独立加密备份/恢复工具
 | 更新 Wiki | [同步说明](https://github.com/yunnuo88520/Unicore/wiki/Wiki-Maintenance)；`make wiki` 生成，明确发布时 `make wiki-publish` |
 
 仓库采用 [MIT License](https://github.com/yunnuo88520/Unicore/blob/main/LICENSE)，允许使用、修改和再分发，保留版权与许可证。完整导航见 [docs/README.md](https://github.com/yunnuo88520/Unicore/wiki/Documentation-Index)。
+
+后端开发遵循[统一实体与分层规范](https://github.com/yunnuo88520/Unicore/wiki/Backend-Standards)，平台公告提供[完整双端业务样板](https://github.com/yunnuo88520/Unicore/wiki/Announcements)，支持管理员发布、定时展示与用户工作台读取。邮件默认内容保持中文，界面支持中英文切换。

@@ -43,10 +43,29 @@
 | frameworkUpgrade | [docs/03-runbooks/framework-upgrade.md](https://github.com/yunnuo88520/Unicore/wiki/Create-Project) |
 | contributing | [CONTRIBUTING.md](https://github.com/yunnuo88520/Unicore/wiki/Contributing) |
 | community | [docs/03-runbooks/open-source.md](https://github.com/yunnuo88520/Unicore/wiki/GitHub-Maintenance) |
-| currentAcceptance | [docs/04-ai/acceptance-developer-kit.md](https://github.com/yunnuo88520/Unicore/wiki/Acceptance) |
+| currentAcceptance | [docs/04-ai/acceptance-multipart.md](https://github.com/yunnuo88520/Unicore/blob/main/docs/04-ai/acceptance-multipart.md) |
 | wiki | [docs/wiki/README.md](https://github.com/yunnuo88520/Unicore/wiki/Wiki-Maintenance) |
+| updates | [internal/updates/service.go](https://github.com/yunnuo88520/Unicore/blob/main/internal/updates/service.go) |
+| updateTrust | [assets/updates/config.json](https://github.com/yunnuo88520/Unicore/blob/main/assets/updates/config.json) |
+| updateHistory | [assets/updates/history.gen.json](https://github.com/yunnuo88520/Unicore/blob/main/assets/updates/history.gen.json) |
+| systemUpdates | [docs/03-runbooks/updates.md](https://github.com/yunnuo88520/Unicore/wiki/System-Updates) |
+| clientPreferences | [packages/web-ui/src/preferences.ts](https://github.com/yunnuo88520/Unicore/blob/main/packages/web-ui/src/preferences.ts) |
+| i18n | [packages/web-ui/src/i18n.ts](https://github.com/yunnuo88520/Unicore/blob/main/packages/web-ui/src/i18n.ts) |
+| clientAppearance | [docs/03-runbooks/client-preferences.md](https://github.com/yunnuo88520/Unicore/wiki/Client-Preferences) |
+| workspaceLayout | [packages/web-ui/src/workspace-layout.tsx](https://github.com/yunnuo88520/Unicore/blob/main/packages/web-ui/src/workspace-layout.tsx) |
+| frontendFoundations | [docs/03-runbooks/frontend-foundations.md](https://github.com/yunnuo88520/Unicore/wiki/Frontend-Foundations) |
+| i18nGate | [scripts/check-i18n.mjs](https://github.com/yunnuo88520/Unicore/blob/main/scripts/check-i18n.mjs) |
+| adminTools | [docs/03-runbooks/admin-tools.md](https://github.com/yunnuo88520/Unicore/wiki/Administrator-Tools) |
+| auditMetadata | [internal/audit/context.go](https://github.com/yunnuo88520/Unicore/blob/main/internal/audit/context.go) |
+| mailContent | [internal/mailcontent/template.go](https://github.com/yunnuo88520/Unicore/blob/main/internal/mailcontent/template.go) |
+| richTextEditor | [packages/web-ui/src/rich-text-editor.tsx](https://github.com/yunnuo88520/Unicore/blob/main/packages/web-ui/src/rich-text-editor.tsx) |
+| backendStandards | [docs/02-standards/backend.md](https://github.com/yunnuo88520/Unicore/wiki/Backend-Standards) |
+| baseEntity | [internal/domain/entity.go](https://github.com/yunnuo88520/Unicore/blob/main/internal/domain/entity.go) |
+| announcements | [docs/03-runbooks/announcements.md](https://github.com/yunnuo88520/Unicore/wiki/Announcements) |
+| multipart | [internal/blob/multipart.go](https://github.com/yunnuo88520/Unicore/blob/main/internal/blob/multipart.go) |
+| uploadDialog | [packages/web-ui/src/file-upload-dialog.tsx](https://github.com/yunnuo88520/Unicore/blob/main/packages/web-ui/src/file-upload-dialog.tsx) |
 
-OpenAPI 当前包含 101 个 operation、102 个 schema。Go/TS 模型、调用描述与离线文档从同一源生成。不要手改生成文件。
+OpenAPI 当前包含 133 个 operation、140 个 schema。Go/TS 模型、调用描述与离线文档从同一源生成。不要手改生成文件。
 
 | 任务 Skill | 用途 |
 | --- | --- |
@@ -81,5 +100,7 @@ OpenAPI 当前包含 101 个 operation、102 个 schema。Go/TS 模型、调用�
 - wiki：`make wiki`
 - wikiPublish：`make wiki-publish`
 - packageDesktop：`make package-desktop`
+- signDesktop：`make sign-desktop`
+- i18n：`pnpm check:i18n`
 
 不保存凭据到上下文或验收记录。任务记录使用 [任务模板](https://github.com/yunnuo88520/Unicore/blob/main/docs/04-ai/task-template.md)，交付记录须区分实测、未测与未来目标。
